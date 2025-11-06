@@ -1,0 +1,38 @@
+.popup_header {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  align-items: center;
+  padding: 5px 10px;
+
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.popup_header .img {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  margin-right: 7px;
+  background-color: var(--accent-color);
+}
+
+.popup_header .title {
+  flex: 0 0 auto;
+}
+
+.popup_header .btn_group {
+  display: flex;
+  margin-left: auto;
+}
+
+.popup_header .btn_group button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bolder;
+  padding: 5px 8px;
+  margin: 0;
+}

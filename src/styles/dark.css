@@ -1,0 +1,59 @@
+body.dark_mode {
+  background-color: #1e1e1e;
+  background-image: radial-gradient(#f8dddd55 15%, transparent 16%),
+    radial-gradient(#f8dddd55 15%, transparent 16%);
+  color: var(--background-color);
+}
+
+body.dark_mode .popup {
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+body.dark_mode .popup .popup_header {
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_header .popup_btn {
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_middle1 .popup_btn {
+  background: var(--primary-color);
+  color: var(--text-color);
+}
+
+body.dark_mode .popup_middle1 .popup_btn:hover {
+  background: linear-gradient(to right, var(--text-color), #f8dddd);
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_hidden {
+  background-color: #333;
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_hidden .popup_btn {
+  color: var(--background-color);
+}
+
+body.dark_mode .login_btn {
+  color: var(--background-color);
+}
+
+body.dark_mode #login_forms input[type="submit"]:hover {
+  background-color: #666;
+}
+
+body.dark_mode .popup_footer span {
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_middle2 {
+  background-color: var(--text-color);
+  color: var(--background-color);
+}
+
+body.dark_mode .popup_login #logout_btn {
+  color: var(--background-color);
+}
