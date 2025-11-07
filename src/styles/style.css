@@ -30,8 +30,8 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  max-width: 700px;
-  max-height: 470px;
+  max-width: 1000px;
+  max-height: 700px;
   width: 100%;
   height: 80%;
   background-color: var(--background-color);

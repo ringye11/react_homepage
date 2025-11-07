@@ -13,14 +13,14 @@
 .popup_middle1 .btn_group {
   display: flex;
   flex-direction: column;
-  margin-top: 253px;
-  width: 70px;
-  height: 85px;
-  gap: 5px;
+  margin-top: 427px;
+  gap: 8px;
 }
 
 .popup_middle1 .btn_group button {
   padding: 5px 0;
+  width: 140px;
+  height: 41.18px;
   background: linear-gradient(
     to right,
     var(--primary-color),
@@ -45,8 +45,8 @@
   display: flex;
   flex-direction: column;
 
-  max-width: 580px;
-  max-height: 340px;
+  max-width: 800px;
+  max-height: 568px;
   width: 100%;
   height: 100%;
   text-align: right;
