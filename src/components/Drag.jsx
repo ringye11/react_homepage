@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 
-function Popup() {
-  const [position, setPosition] = useState({ x: 100, y: 100 });
+function Drag({ children }) {
+  const [position, setPosition] = useState({ x: 500, y: 500 });
   const [dragging, setDragging] = useState(false);
   const [rel, setRel] = useState({ x: 0, y: 0 });
   const popupRef = useRef(null);
@@ -22,4 +22,31 @@ function Popup() {
       });
     }
   };
+
+  const onMouseUp = () => setDragging(false);
+
+  useEffect(() => {
+    document.addEventListener("mousemove", onMouseMove);
+    document.addEventListener("mouseup", onMouseUp);
+    return () => {
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+    };
+  });
+
+  return (
+    <div
+      ref={popupRef}
+      className="popup"
+      style={{
+        position: "absolute",
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+      }}
+    >
+      <div className="popup_header" onMouseDown={onMouseDown}></div>
+      {children}
+    </div>
+  );
 }
+export default Drag;
