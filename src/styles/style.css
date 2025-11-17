@@ -27,9 +27,8 @@ body {
 
 .popup {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  top: 100px;
+  left: 100px;
   max-width: 1000px;
   max-height: 700px;
   width: 100%;

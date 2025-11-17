@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Quotes from "./Quotes";
 import Hometext from "../Hometext";
-import Drag from "./Drag";
 
 const API_KEY = "b83bbafeedceaa5f47f6f4518530ec36";
 
 function Popup() {
+  const popupRef = useRef(null);
+  const headerRef = useRef(null);
   const [visible, setVisible] = useState(true);
   const [activeTab, setActiveTab] = useState("home");
   const [time, setTime] = useState("");
@@ -16,6 +17,60 @@ function Popup() {
   const startDrag = () => {};
   const maximize = () => {};
   const closedPopup = () => {};
+
+  // 드래그
+  useEffect(() => {
+    const popup = popupRef.current;
+    const header = headerRef.current;
+
+    if (!popup || !header) return;
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    const handleMouseDown = (e) => {
+      isDragging = true;
+      offsetX = e.clientX - popupRef.current.offsetLeft;
+      offsetY = e.clientY - popupRef.current.offsetTop;
+    };
+
+    const handleMouseMove = (e) => {
+      if (!isDragging) return;
+      const popup = popupRef.current;
+      if (!popup) return;
+
+      let newLeft = e.clientX - offsetX;
+      let newTop = e.clientY - offsetY;
+
+      const popupWidth = popup.offsetWidth;
+      const popupHeight = popup.offsetHeight;
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+
+      if (newLeft < 0) newLeft = 0;
+      if (newTop < 0) newTop = 0;
+      if (newLeft + popupWidth > viewportWidth)
+        newLeft = viewportWidth - popupWidth;
+      if (newTop + popupHeight > viewportHeight)
+        newTop = viewportHeight - popupHeight;
+
+      popup.style.left = `${newLeft}px`;
+      popup.style.top = `${newTop}px`;
+    };
+
+    const handleMouseUp = () => {
+      isDragging = false;
+    };
+
+    header.addEventListener("mousedown", handleMouseDown);
+    document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("mouseup", handleMouseUp);
+    return () => {
+      header.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("mouseup", handleMouseUp);
+    };
+  }, []);
 
   // 시계
   useEffect(() => {
@@ -54,78 +109,76 @@ function Popup() {
   }, [dark]);
 
   return (
-    <Drag>
-      <div className={`popup ${!visible ? "minimized" : ""}`}>
-        <div className="popup_header" onMouseDown={startDrag}>
-          <image className="img" />
-          <span className="title">oㅅo</span>
-          <div className="btn_group">
-            <button
-              className="popup_btn"
-              onClick={() => {
-                setVisible(!visible);
-              }}
-            >
-              ㅡ
-            </button>
-            <button className="popup_btn" onClick={maximize}>
-              ㅁ
-            </button>
-            <button className="popup_btn" onClick={closedPopup}>
-              x
-            </button>
+    <div className={`popup ${!visible ? "minimized" : ""}`} ref={popupRef}>
+      <div className="popup_header" ref={headerRef}>
+        <img className="img" />
+        <span className="title">oㅅo</span>
+        <div className="btn_group">
+          <button
+            className="popup_btn"
+            onClick={() => {
+              setVisible(!visible);
+            }}
+          >
+            ㅡ
+          </button>
+          <button className="popup_btn" onClick={maximize}>
+            ㅁ
+          </button>
+          <button className="popup_btn" onClick={closedPopup}>
+            x
+          </button>
+        </div>
+      </div>
+
+      {visible && (
+        <div className="popup_body">
+          <div className="popup_middle1">
+            <div className="btn_group">
+              <button
+                className="popup_btn"
+                onClick={() => setActiveTab("home")}
+              >
+                Home
+              </button>
+              <button
+                className="popup_btn"
+                onClick={() => setActiveTab("dairy")}
+              >
+                Dairy
+              </button>
+              <button
+                className="popup_btn"
+                onClick={() => setActiveTab("guest")}
+              >
+                Guest
+              </button>
+            </div>
+          </div>
+
+          <div className="popup_middle2">
+            {activeTab === "home" && (
+              <div className="popup_contents">
+                <h2 id="clock">{time}</h2>
+                <div id="weather">
+                  <span>{weather.temp}</span>
+                  <span>{weather.city}</span>
+                </div>
+                <button onClick={() => setDark(!dark)}>Theme</button>
+                <Hometext />
+              </div>
+            )}
+            {activeTab === "dairy" && <div>Dairy</div>}
+            {activeTab === "guest" && <div>guest</div>}
           </div>
         </div>
-
-        {visible && (
-          <div className="popup_body">
-            <div className="popup_middle1">
-              <div className="btn_group">
-                <button
-                  className="popup_btn"
-                  onClick={() => setActiveTab("home")}
-                >
-                  Home
-                </button>
-                <button
-                  className="popup_btn"
-                  onClick={() => setActiveTab("dairy")}
-                >
-                  Dairy
-                </button>
-                <button
-                  className="popup_btn"
-                  onClick={() => setActiveTab("guest")}
-                >
-                  Guest
-                </button>
-              </div>
-            </div>
-
-            <div className="popup_middle2">
-              {activeTab === "home" && (
-                <div className="popup_contents">
-                  <h2 id="clock">{time}</h2>
-                  <div id="weather">
-                    <span>{weather.temp}</span>
-                    <span>{weather.city}</span>
-                  </div>
-                  <button onClick={() => setDark(!dark)}>Theme</button>
-                  <Hometext />
-                </div>
-              )}
-              {activeTab === "dairy" && <div>Dairy</div>}
-              {activeTab === "guest" && <div>guest</div>}
-            </div>
-          </div>
-        )}
-        {visible && (
-          <div className="popup_footer">
-            <Quotes />
-          </div>
-        )}
-      </div>
-    </Drag>
+      )}
+      {visible && (
+        <div className="popup_footer">
+          <Quotes />
+        </div>
+      )}
+    </div>
   );
 }
 
